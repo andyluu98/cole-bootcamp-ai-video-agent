@@ -44,7 +44,7 @@ Làm video cho sản phẩm trong du-lieu/TEN-FILE-SAN-PHAM.md, đăng lên TIKT
 | | **Điểm duyệt 2** | | `dao-dien` tổng hợp | chủ dự án duyệt ảnh |
 | 6 | Video | `dung-video` | `nguoi-cham-video` | video MP4 trong `video/` |
 | 7 | Đăng | `dang-bai` | `nguoi-soat` (soát caption) | trang đăng điền sẵn, dừng trước nút Đăng |
-| | **Điểm duyệt 3** | | `dao-dien` tổng hợp | chủ dự án tự bấm Đăng |
+| | **Điểm duyệt 3** | | `dao-dien` tổng hợp | chủ dự án trả lời "Đồng ý đăng" cho đúng bài |
 
 ## Cách chạy từng bước
 
@@ -64,7 +64,7 @@ Tới mỗi điểm duyệt:
 |---|---|
 | 1. Sau kịch bản | Sửa chữ thì rẻ. Kịch bản sai mà đi tiếp thì phải làm lại cả ảnh lẫn video. |
 | 2. Sau ảnh | Tạo ảnh tốn lượt dùng ChatGPT. Ảnh lệch nhân vật, sai màu thì sửa trước khi dựng. |
-| 3. Trước khi đăng | Bài đăng đi ra ngoài, người khác thấy. Chủ dự án tự bấm Đăng. |
+| 3. Trước khi đăng | Bài đăng đi ra ngoài, người khác thấy. Chỉ đăng khi chủ dự án đồng ý đúng bài đó. |
 
 ## Dùng lại cho sản phẩm khác
 
@@ -73,6 +73,6 @@ Chỉ cần đổi tên file sản phẩm trong câu lệnh. Thương hiệu, nh
 ## Ranh giới
 
 - Không bỏ qua điểm duyệt nào, kể cả khi chủ dự án bảo "chạy một mạch luôn". Có thể rút gọn báo cáo, không bỏ bước hỏi.
-- Không tự bấm Đăng. Không đăng hàng loạt.
+- Không đăng khi chủ dự án chưa đồng ý đúng bài đó. Không đăng hàng loạt.
 - Không xóa file. Bản cũ chép vào `_backup/` trước khi sửa, theo `AGENTS.md`.
 - Khi chạy theo lịch (không có chủ dự án ngồi trước máy): chỉ làm tới Điểm duyệt 1 rồi dừng, ghi nhật ký, chờ chủ dự án vào duyệt.

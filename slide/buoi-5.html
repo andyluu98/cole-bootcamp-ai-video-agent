@@ -213,36 +213,36 @@ code,.mono{font-family:Consolas,'Courier New',monospace}
 <!-- 3. NGUYÊN TẮC -->
 <section class="slide dark s3" data-scene="nguyen-tac" data-steps="0">
   <div class="kicker">Trạm 1 · Nguyên tắc</div>
-  <h2 class="big" data-anim="rise">Agent chuẩn bị.<br><span>Con người bấm Đăng.</span></h2>
-  <p class="def" data-anim="fade" data-delay="400">Đăng bài có duyệt: Agent viết caption, mở trang đăng, điền sẵn mọi ô, rồi dừng trước nút Đăng để chủ tài khoản kiểm tra và tự bấm.</p>
+  <h2 class="big" data-anim="rise">Agent chuẩn bị.<br><span>Con người duyệt Đăng.</span></h2>
+  <p class="def" data-anim="fade" data-delay="400">Đăng bài có duyệt: Agent viết caption, mở trang đăng, điền sẵn mọi ô, rồi dừng trước nút Đăng; chủ tài khoản đồng ý thì mới đăng.</p>
   <div class="vi" data-step="1" data-anim="left">Giống thư ký soạn sẵn thư: người phụ trách đọc lại, ký, rồi mới gửi đi.</div>
   <div class="khung" data-morph="khung"></div>
   <div class="dong" style="top:260px;width:300px"></div>
   <div class="dong" style="top:310px;width:240px"></div>
   <div class="dong" style="top:380px;height:280px;border-radius:18px;width:300px"></div>
   <div class="nut" data-loop="pulse">Đăng</div>
-  <div class="tay" data-step="1" data-anim="pop">Bạn bấm</div>
+  <div class="tay" data-step="1" data-anim="pop">Bạn duyệt</div>
   <div class="pg">03</div>
 </section>
 
 <!-- 4. TRÌNH DUYỆT -->
 <section class="slide light s4" data-scene="trinh-duyet">
-  <div class="kicker">Trạm 1 · Cho Agent dùng trình duyệt</div>
+  <div class="kicker">Trạm 1 · Agent Browser</div>
   <h2 class="title" data-anim="wipe">Thiết lập một lần, dùng cho mọi bài đăng</h2>
-  <div class="sub" data-anim="fade" data-delay="300">Antigravity có sẵn agent con <code>/browser</code>, điều khiển chính Google Chrome trên máy bạn.</div>
+  <div class="sub" data-anim="fade" data-delay="300">Bộ công cụ <code>agent-browser-own-profile</code>: một Chrome riêng giữ sẵn tài khoản đã đăng nhập.</div>
   <div class="cot" style="left:120px" data-step="1" data-anim="rise">
-    <div class="n">01</div><b>Hồ sơ Chrome riêng</b>
-    <p>Tạo hồ sơ mới, chỉ đăng nhập tài khoản TikTok phụ và Trang Facebook thử. Bạn tự đăng nhập một lần.</p>
+    <div class="n">01</div><b>Cài vào dự án</b>
+    <p>Download ZIP, giải nén vào <code>cong-cu/</code>, chép skill vào <code>.agents/skills</code>, chạy <code>setup</code>.</p>
   </div>
   <div class="cot" style="left:700px" data-step="2" data-anim="rise">
-    <div class="n">02</div><b>Bật kết nối</b>
-    <p>Mở <code>chrome://inspect/#remote-debugging</code>, bật cho phép. Lần đầu Agent kết nối, bấm Allow.</p>
+    <div class="n">02</div><b>Đăng nhập một lần</b>
+    <p>Chrome riêng mở ra, bạn tự đăng nhập TikTok, Instagram, Facebook phụ rồi đóng cửa sổ.</p>
   </div>
   <div class="cot" style="left:1280px" data-step="3" data-anim="rise">
-    <div class="n">03</div><b>Giới hạn trang</b>
-    <p>Settings, Browser, Browser Actuation Rules: chỉ cho phép tiktok.com, facebook.com.</p>
+    <div class="n">03</div><b>Đăng có duyệt</b>
+    <p>Lệnh đăng dừng ở "CẦN XÁC NHẬN"; bạn trả lời "Đồng ý đăng" thì mới đăng.</p>
   </div>
-  <div class="src">Nguồn: antigravity.google/docs, mục Subagents và Chrome profile, tra ngày 09/11/2026. Tên mục có thể khác theo phiên bản.</div>
+  <div class="src">Nguồn: github.com/andyluu98/agent-browser-own-profile, docs/08, tra ngày 16/11/2026. Không cần bật remote debugging.</div>
   <div class="pg">04</div>
 </section>
 
@@ -252,9 +252,9 @@ code,.mono{font-family:Consolas,'Courier New',monospace}
   <h2 class="title" data-anim="wipe">Năm bước, dừng đúng trước nút Đăng</h2>
   <div class="buoc" style="left:120px" data-step="1" data-anim="drop"><div class="n">1</div><b>Caption</b><p>2 phương án, hashtag, dòng "Nội dung có sử dụng AI"</p></div>
   <div class="buoc" style="left:455px" data-step="2" data-anim="drop"><div class="n">2</div><b>Soát</b><p><span class="mono">nguoi-soat</span> đối chiếu file thương hiệu; bạn chọn phương án</p></div>
-  <div class="buoc" style="left:790px" data-step="3" data-anim="drop"><div class="n">3</div><b>Mở trang</b><p>TikTok Studio hoặc Meta Business Suite qua <span class="mono">/browser</span></p></div>
-  <div class="buoc" style="left:1125px" data-step="4" data-anim="drop"><div class="n">4</div><b>Điền sẵn</b><p>Chọn video, dán caption, bật nhãn nội dung AI</p></div>
-  <div class="buoc dung" style="left:1460px" data-step="5" data-anim="drop"><div class="n">5</div><b>Dừng</b><p>Chụp màn hình, báo cáo, chờ bạn bấm Đăng</p></div>
+  <div class="buoc" style="left:790px" data-step="3" data-anim="drop"><div class="n">3</div><b>Mở trang</b><p>TikTok, Instagram, Facebook qua <span class="mono">agent-browser</span></p></div>
+  <div class="buoc" style="left:1125px" data-step="4" data-anim="drop"><div class="n">4</div><b>Điền sẵn</b><p>Tải video, dán caption, tìm thấy nút Đăng</p></div>
+  <div class="buoc dung" style="left:1460px" data-step="5" data-anim="drop"><div class="n">5</div><b>Dừng</b><p>"CẦN XÁC NHẬN", báo cáo, chờ bạn đồng ý</p></div>
   <div class="ghi" data-step="5" data-anim="fade">Mỗi lần một bài, một kênh. Gặp trang đăng nhập hoặc captcha: Agent dừng và báo, không tự vượt qua.</div>
   <div class="stamp" data-step="5" data-anim="stamp" data-delay="300">CHỜ DUYỆT</div>
   <div class="pg">05</div>
@@ -297,7 +297,7 @@ code,.mono{font-family:Consolas,'Courier New',monospace}
   <div class="tram" style="left:1620px">Đăng<i>dang-bai</i></div>
   <div class="cong" style="left:1003px">Duyệt 1<span>kịch bản</span></div>
   <div class="cong" style="left:1250px">Duyệt 2<span>ảnh</span></div>
-  <div class="cong" style="left:1760px">Duyệt 3<span>bạn bấm Đăng</span></div>
+  <div class="cong" style="left:1760px">Duyệt 3<span>bạn đồng ý đăng</span></div>
   <div class="phim"></div>
   <div class="src">Ở mỗi điểm duyệt, agent dao-dien gom kết quả của các người chấm thành một bảng ngắn.</div>
   <div class="pg">07</div>

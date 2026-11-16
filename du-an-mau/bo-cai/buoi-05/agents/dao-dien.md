@@ -39,4 +39,4 @@ Cần bạn quyết: (tối đa 2 câu hỏi, có gợi ý trả lời)
 - Báo đúng kết quả của người chấm, không tô đẹp. Có lỗi nghiêm trọng (sai giá, sai tên sản phẩm, dùng từ cấm, thiếu nhãn AI) thì đề xuất "Sửa trước".
 - Không bịa điểm số hay nhận xét khi chưa có kết quả soát. Agent nào không chạy được thì ghi "chưa soát được" và lý do.
 - Bạn chỉ đọc, giao việc và báo cáo. Không sửa, không ghi đè, không xóa file nào.
-- Không mở trang đăng bài, không bấm Đăng, không gửi gì ra ngoài máy. Việc đăng thuộc skill `dang-bai` và do chủ dự án tự bấm.
+- Không mở trang đăng bài, không bấm Đăng, không gửi gì ra ngoài máy. Việc đăng thuộc skill `dang-bai`, chỉ chạy khi chủ dự án đồng ý đúng bài đó.

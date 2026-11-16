@@ -23,7 +23,7 @@
     <img class="logo" src="assets/logo-cole-trang.png" alt="Cole">
     <div><span class="nhan">Buổi 5 · Buổi cuối · Thực hành</span></div>
     <h1>Đăng bài tự động và đấu nối quy trình</h1>
-    <p>Cho Agent mở trang đăng TikTok, Facebook, điền sẵn rồi dừng chờ bạn bấm Đăng. Nối 5 skill thành một quy trình chạy bằng một câu lệnh, đóng gói bộ skill mang về dùng cho mọi dự án, và trình bày sản phẩm cuối khóa.</p>
+    <p>Kết nối Agent với TikTok, Instagram, Facebook bằng bộ công cụ agent-browser-own-profile: Agent điền sẵn bài đăng, dừng chờ bạn đồng ý rồi mới đăng. Nối 5 skill thành một quy trình chạy bằng một câu lệnh, đóng gói bộ skill mang về dùng cho mọi dự án, và trình bày sản phẩm cuối khóa.</p>
     <div class="chips">
       <span>Thời gian: <b>20:00 đến 22:00, thứ 3 24/11/2026</b></span>
       <a href="slide/buoi-5.html">Mở slide buổi 5</a>
@@ -40,7 +40,7 @@
       <tr><th style="width:130px">Giờ</th><th>Phần</th><th>Bạn làm ra</th></tr>
       <tr><td>20:00 đến 20:10</td><td><a href="#p0">0. Kiểm tra video buổi 4</a></td><td>Video MP4 đã qua người chấm</td></tr>
       <tr><td>20:10 đến 20:20</td><td><a href="#p1">1. Tải và cài bộ buổi 5</a></td><td>2 skill, 1 agent đã cài</td></tr>
-      <tr><td>20:20 đến 20:45</td><td><a href="#p2">2. Đăng bài có duyệt</a></td><td>Video đăng thật trên tài khoản thử</td></tr>
+      <tr><td>20:20 đến 20:45</td><td><a href="#p2">2. Agent Browser: kết nối nền tảng, đăng bài có duyệt</a></td><td>Công cụ đã cài, video đăng thật trên tài khoản thử</td></tr>
       <tr><td>20:45 đến 21:00</td><td><a href="#p3">3. Đấu nối quy trình</a></td><td>Quy trình 1 câu lệnh, 3 điểm duyệt</td></tr>
       <tr><td>21:00 đến 21:05</td><td>Nghỉ</td><td></td></tr>
       <tr><td>21:05 đến 21:20</td><td><a href="#p4">4. Chạy thử cho sản phẩm thứ 2</a></td><td>Kịch bản sản phẩm thứ 2 qua điểm duyệt 1</td></tr>
@@ -48,9 +48,10 @@
       <tr><td>21:35 đến 21:40</td><td><a href="#p6">6. Đặt lịch chạy (giới thiệu)</a></td><td>Biết cách hẹn giờ cho Agent</td></tr>
       <tr><td>21:40 đến 21:55</td><td><a href="#p7">7. Showcase</a></td><td>Trình bày quy trình và video, nhận góp ý</td></tr>
       <tr><td>21:55 đến 22:00</td><td><a href="#p8">8. Bộ skill mang về và tổng kết khóa</a></td><td>Checklist cuối khóa</td></tr>
+      <tr><td>Sau buổi học</td><td><a href="#p9">9. Mở rộng: Notion làm bộ nhớ và bảng điều khiển</a></td><td>Trang Notion theo dõi từng video, Agent tự cập nhật</td></tr>
     </table></div>
     <div class="note lam"><b>Cách đọc câu lệnh mẫu:</b> chữ IN HOA trong câu lệnh là chỗ bạn thay bằng thông tin của mình. Kết quả chưa ưng thì nói thẳng chỗ chưa ưng, không cần gõ lại cả câu lệnh.</div>
-    <div class="note vang"><b>Chuẩn bị trước giờ học:</b> một tài khoản TikTok phụ và một Trang Facebook thử (hoặc tài khoản phụ), đã đăng nhập sẵn trên Google Chrome. Không dùng tài khoản bán hàng chính cho lần đăng đầu tiên.</div>
+    <div class="note vang"><b>Chuẩn bị trước giờ học:</b> một tài khoản TikTok phụ, một tài khoản Instagram hoặc Trang Facebook thử, nhớ mật khẩu để tự đăng nhập. Máy có Google Chrome và Python 3.11 trở lên. Không dùng tài khoản bán hàng chính cho lần đăng đầu tiên. Đã làm phần 2.1 ở buổi 4 thì vào thẳng phần 2.2.</div>
   </section>
 
   <!-- PHẦN 0 -->
@@ -96,7 +97,7 @@ Việc cần làm:
 Kết quả: báo tôi danh sách skill và agent đã cài, kèm đường dẫn.</p></div>
     <div class="bang-cuon"><table>
       <tr><th>Bộ buổi 5</th><th>Làm gì</th></tr>
-      <tr><td><code>dang-bai</code> (skill)</td><td>Viết caption, hashtag, gắn nhãn AI, mở trang đăng, điền sẵn, dừng trước nút Đăng</td></tr>
+      <tr><td><code>dang-bai</code> (skill)</td><td>Viết caption, hashtag, gắn nhãn AI, gọi agent-browser-own-profile điền sẵn bài, dừng chờ bạn đồng ý rồi mới đăng</td></tr>
       <tr><td><code>quy-trinh-video</code> (skill)</td><td>Chạy trọn 7 bước từ thương hiệu tới đăng bài, có 3 điểm duyệt</td></tr>
       <tr><td><code>dao-dien</code> (agent)</td><td>Chia việc cho các agent chấm, soát; gom thành báo cáo cho bạn duyệt; không tự đăng</td></tr>
     </table></div>
@@ -106,49 +107,72 @@ Kết quả: báo tôi danh sách skill và agent đã cài, kèm đường dẫ
   <!-- PHẦN 2 -->
   <section class="card" id="p2">
     <span class="phut">20:20 đến 20:45</span>
-    <h2><span class="so">2</span>Đăng bài có duyệt</h2>
-    <p class="dung">Agent làm hết phần chuẩn bị, tới nút Đăng thì dừng. Người bấm Đăng luôn là bạn.</p>
+    <h2><span class="so">2</span>Agent Browser: kết nối nền tảng, đăng bài có duyệt</h2>
+    <p class="dung">Agent Browser là Agent điều khiển trình duyệt thay bạn: mở trang, chọn file, điền chữ. Khóa dùng bộ công cụ <b>agent-browser-own-profile</b> của giảng viên (repo công khai <a class="link" href="https://github.com/andyluu98/agent-browser-own-profile">github.com/andyluu98/agent-browser-own-profile</a>): một Chrome riêng giữ sẵn tài khoản bạn đã đăng nhập, có lệnh đăng TikTok, Instagram, Facebook, tới nút Đăng thì dừng hỏi bạn.</p>
     <div class="luoi">
-      <div><b>Agent làm</b>Viết caption, hashtag, mở TikTok Studio hoặc Meta Business Suite, chọn video, dán caption, bật nhãn AI.</div>
-      <div><b>Agent dừng</b>Trước nút Đăng. Gặp trang đăng nhập hay captcha cũng dừng, báo bạn.</div>
-      <div><b>Bạn làm</b>Đọc lại trang đăng trên trình duyệt, ưng thì tự bấm Đăng.<i>Giống thư ký soạn sẵn thư, sếp đọc rồi tự bấm Gửi.</i></div>
+      <div><b>Agent làm</b>Viết caption, hashtag, chạy lệnh đăng: mở trang, tải video, dán caption, tìm thấy nút Đăng.</div>
+      <div><b>Agent dừng</b>Ngay trước nút Đăng, hiện bảng tóm tắt bài. Gặp trang đăng nhập hay captcha cũng dừng, báo bạn.</div>
+      <div><b>Bạn làm</b>Đọc bảng tóm tắt, trả lời "Đồng ý đăng" thì Agent mới đăng đúng bài đó.<i>Giống thư ký soạn sẵn thư, sếp đọc xong gật đầu thì mới gửi.</i></div>
     </div>
+    <div class="bang-cuon"><table>
+      <tr><th>Nền tảng</th><th>Công cụ làm được</th><th>Dùng trong khóa</th></tr>
+      <tr><td>TikTok Studio</td><td>Đăng video, đọc bình luận một video</td><td>Đăng video 9:16 của buổi 4</td></tr>
+      <tr><td>Instagram</td><td>Đăng ảnh hoặc video lên trang cá nhân</td><td>Đăng video hoặc poster</td></tr>
+      <tr><td>Facebook</td><td>Đăng bài chữ kèm một ảnh</td><td>Đăng caption kèm poster của buổi 3</td></tr>
+      <tr><td>Shopee</td><td>Đọc sản phẩm bán chạy theo từ khóa, khoảng giá</td><td>Tìm ý tưởng sản phẩm, giá đối thủ (mở rộng)</td></tr>
+    </table></div>
+    <div class="note lam"><b>Kịp thì làm từ buổi 4.</b> Phần 2.1 chỉ cài một lần. Lớp còn thời gian ở buổi 4 thì giảng viên cho cài trước, buổi 5 vào thẳng phần 2.2.</div>
 
-    <h3>2.1. Cho Agent dùng trình duyệt (làm một lần)</h3>
-    <p>Antigravity có sẵn một agent con tên <code>browser</code>, gọi bằng <code>/browser</code>, chuyên mở trang web và thao tác trên đó. Theo tài liệu chính thức, nó điều khiển chính Google Chrome đang mở trên máy bạn, nên dùng luôn các tài khoản bạn đã đăng nhập.</p>
+    <h3>2.1. Cài agent-browser-own-profile (làm một lần)</h3>
     <ol>
-      <li><b>Tạo một hồ sơ Chrome riêng cho việc đăng bài:</b> trong Chrome bấm ảnh đại diện góc phải trên, chọn <b>Thêm</b> (Add) để tạo hồ sơ mới. Trong hồ sơ này đăng nhập TikTok phụ và Facebook thử. Làm vậy Agent không thấy email, ngân hàng ở hồ sơ chính của bạn.</li>
-      <li>Trong hồ sơ Chrome đó, gõ vào thanh địa chỉ <code>chrome://inspect/#remote-debugging</code>, bật <b>Allow remote debugging for this browser instance</b>.</li>
-      <li>Trong Antigravity mở <b>Settings</b>, mục <b>Browser</b>, phần <b>Browser Actuation Rules</b>: chỉ cho phép <code>tiktok.com</code>, <code>facebook.com</code>, <code>business.facebook.com</code>.</li>
-      <li>Lần đầu Agent kết nối, Chrome hỏi cho phép: bấm <b>Allow</b>.</li>
+      <li>Mở <a class="link" href="https://github.com/andyluu98/agent-browser-own-profile">github.com/andyluu98/agent-browser-own-profile</a>, bấm nút xanh <b>Code</b>, chọn <b>Download ZIP</b> (như VideoMotion ở buổi 4).</li>
+      <li>Giải nén vào thư mục <code>cong-cu</code> của dự án. Thư mục giải nén ra tên <code>agent-browser-own-profile-main</code>: đổi tên thành <code>agent-browser-own-profile</code>.</li>
+      <li>Kiểm tra có file <code>cong-cu/agent-browser-own-profile/run.bat</code>.</li>
+      <li>Dán câu lệnh:</li>
     </ol>
-    <div class="prompt"><span class="nhan-p">Thử kết nối trình duyệt</span><button>Chép</button><p>/browser
-Mở trang https://www.tiktok.com/tiktokstudio/upload rồi cho tôi biết trang đã đăng nhập chưa.
-Chỉ xem, không bấm nút nào, không điền gì.</p></div>
-    <div class="note vang">Tên mục cài đặt lấy theo tài liệu chính thức của Antigravity (antigravity.google/docs), tra ngày 09/11/2026; tên mục có thể khác trên máy bạn. Tài liệu ghi trình duyệt cần máy có Node.js: Agent báo thiếu Node.js thì tải bản LTS tại <a href="https://nodejs.org">nodejs.org</a>, cài như phần mềm thường. Bản App còn có trình duyệt dựng sẵn riêng, giữ phiên đăng nhập sau khi tắt mở lại; Agent mở trình duyệt đó thì bạn đăng nhập tài khoản phụ ngay trong đó.</div>
-    <div class="note do"><b>Bạn tự đăng nhập, không bao giờ gõ mật khẩu vào khung chat.</b> Trang đòi đăng nhập thì Agent dừng, bạn tự gõ trên trình duyệt. Gặp captcha cũng tự làm hoặc bỏ qua, không nhờ Agent vượt.</div>
+    <div class="prompt"><span class="nhan-p">Cài Agent Browser vào dự án</span><button>Chép</button><p>Tôi gửi bạn: thư mục cong-cu/agent-browser-own-profile, là bộ công cụ điều khiển Chrome đã đăng nhập của tôi.
 
-    <h3>2.2. Đăng bài đầu tiên</h3>
-    <div class="prompt"><span class="nhan-p">Đăng video lên TikTok, dừng trước nút Đăng</span><button>Chép</button><p>/dang-bai
+Việc cần làm:
+1. Đọc cong-cu/agent-browser-own-profile/README.md và cong-cu/agent-browser-own-profile/docs/08_dung-voi-antigravity.md.
+2. Chép thư mục cong-cu/agent-browser-own-profile/skills/agent-browser-own-profile vào .agents/skills. Trùng tên thì hỏi tôi, không ghi đè.
+3. Chạy cong-cu\agent-browser-own-profile\run.bat setup (macOS: cong-cu/agent-browser-own-profile/run.sh setup). Nói tôi biết lệnh làm gì, chờ tôi cho phép rồi mới chạy.
+
+Kết quả: báo dòng cuối của lệnh setup, phải có chữ SẴN SÀNG. Không sửa file nào trong cong-cu/agent-browser-own-profile.</p></div>
+    <ul class="check">
+      <li>Lệnh <code>setup</code> in <b>SẴN SÀNG</b>. Lần đầu nó tải agent-browser của Vercel Labs (khoảng 19 MB trên Windows) và tự kiểm tra file.</li>
+      <li>Gõ <code>/</code> trong khung chat thấy <code>agent-browser-own-profile</code>.</li>
+    </ul>
+    <div class="note vang"><b>Báo "CHƯA CÓ PYTHON 3.11+"?</b> Tải Python tại <a class="link" href="https://www.python.org/downloads/">python.org</a>, khi cài tích ô <b>Add python.exe to PATH</b>, tắt hẳn Antigravity rồi mở lại. Máy đã cài Python 3.10 cho VideoMotion thì cài thêm bản mới hơn, hai bản dùng chung được.</div>
+
+    <h3>2.2. Đăng nhập từng nền tảng (mỗi trang một lần)</h3>
+    <p>Công cụ dùng một Chrome riêng, tách khỏi Chrome bạn dùng hằng ngày, nên Agent không thấy email, ngân hàng của bạn. Không cần bật remote debugging, không cần bấm Allow.</p>
+    <div class="prompt"><span class="nhan-p">Mở trang đăng nhập</span><button>Chép</button><p>/agent-browser-own-profile
+Kiểm tra trang TIKTOK-STUDIO đã đăng nhập chưa. Chưa thì mở Chrome riêng của công cụ ở trang đó để tôi tự đăng nhập.
+Chỉ xem, không bấm nút nào, không điền gì.</p></div>
+    <ol>
+      <li>Chrome riêng mở ra: <b>bạn tự đăng nhập</b> tài khoản phụ, xong thì <b>đóng hẳn cửa sổ Chrome đó</b>, báo Agent "xong".</li>
+      <li>Làm lại cho <code>instagram</code> và <code>facebook</code> (thay chữ TIKTOK-STUDIO trong câu lệnh).</li>
+    </ol>
+    <div class="note do"><b>Không bao giờ gõ mật khẩu vào khung chat.</b> Gặp captcha thì tự làm trên cửa sổ Chrome hoặc bỏ qua; công cụ dừng lại, không giải hộ. Phiên đăng nhập lưu ở thư mục riêng ngoài dự án (<code>%LOCALAPPDATA%\agent-browser-own-profile</code>), nên chia sẻ thư mục dự án không làm lộ tài khoản.</div>
+
+    <h3>2.3. Đăng bài đầu tiên</h3>
+    <div class="prompt"><span class="nhan-p">Đăng video lên TikTok, dừng chờ duyệt</span><button>Chép</button><p>/dang-bai
 Tôi gửi bạn: video video/TEN-FILE-VIDEO.mp4, kịch bản trong thư mục kich-ban, sản phẩm trong du-lieu/TEN-FILE-SAN-PHAM.md.
 
 Việc cần làm:
 1. Viết 2 phương án caption và hashtag theo file thương hiệu, nhờ nguoi-soat soát, cho tôi chọn.
-2. Dùng /browser mở TikTok Studio, chọn video, dán caption tôi đã chọn, bật nhãn nội dung AI.
-3. Dừng trước nút Đăng, chụp màn hình trang đã điền.
+2. Dùng agent-browser-own-profile chạy lệnh đăng TikTok với caption tôi đã chọn, chưa có --yes.
+3. Dừng ở bước CẦN XÁC NHẬN, đưa tôi bảng tóm tắt bài đăng.
 
-Kết quả: bảng tóm tắt bài đăng để tôi duyệt. Tôi tự bấm Đăng.</p></div>
+Kết quả: bảng tóm tắt để tôi duyệt. Tôi trả lời "Đồng ý đăng" thì bạn mới đăng.</p></div>
     <ol>
-      <li>Đọc kỹ trang đăng trên Chrome: đúng video, đúng caption, nhãn AI đã bật, đúng tài khoản phụ.</li>
-      <li>Ưng thì <b>bạn tự bấm Đăng</b>. Chép link bài đăng, dán lại cho Agent để nó ghi vào nhật ký.</li>
-      <li>Muốn đăng Facebook hoặc Reels: nói "Giờ làm tương tự cho Facebook Reels qua Meta Business Suite". Mỗi kênh duyệt riêng một lần.</li>
+      <li>Đọc kỹ bảng: đúng video, đúng caption có dòng "Nội dung có sử dụng AI", đúng tài khoản phụ.</li>
+      <li>Ưng thì trả lời <b>Đồng ý đăng</b>. Agent chạy lại đúng lệnh đó kèm <code>--yes</code> để đăng. Chưa ưng thì nói chỗ cần sửa.</li>
+      <li>Đăng xong, mở bài trên TikTok, chép link dán lại cho Agent để ghi vào nhật ký.</li>
+      <li>Đăng kênh khác: nói "Giờ làm tương tự cho INSTAGRAM" hoặc "cho FACEBOOK, kèm poster trong thư mục anh/". Mỗi kênh duyệt riêng một lần.</li>
     </ol>
-    <div class="note lam"><b>Agent không chọn được file video?</b> Một số trang không cho công cụ tự chọn file. Khi đó Agent sẽ báo, bạn kéo thả file video từ thư mục <code>video/</code> vào trang đăng, rồi bảo Agent làm tiếp phần caption.</div>
-    <div class="note xanh"><b>Nhãn nội dung AI:</b> TikTok và Facebook đều có mục tự khai báo nội dung tạo bằng AI khi đăng. Vị trí mục thay đổi theo bản cập nhật của từng nền tảng; Agent tìm không thấy thì bạn tự tìm, caption vẫn giữ dòng "Nội dung có sử dụng AI" theo file thương hiệu.</div>
-
-    <h3>2.3. Tùy chọn: bộ công cụ browser-own-profile</h3>
-    <p><code>browser-own-profile</code> là bộ công cụ giảng viên viết, chạy trên Chrome riêng đã đăng nhập, có sẵn lệnh đăng video TikTok Studio (dừng hỏi trước nút Post) và đăng bài Facebook có chữ kèm một ảnh.</p>
-    <div class="note vang"><b>Cần giảng viên mở quyền repo.</b> Repo đang để riêng tư và làm cho Claude Code, chưa đóng gói cho Antigravity. Bản hiện tại đăng Facebook mới hỗ trợ chữ và ảnh, chưa đăng video, Reels. Bạn nào muốn dùng thì nhắn giảng viên trong nhóm lớp sau buổi học. Trên lớp dùng phương án <code>/browser</code> ở trên.</div>
+    <div class="note xanh"><b>Nhãn nội dung AI:</b> caption luôn có dòng "Nội dung có sử dụng AI" theo file thương hiệu. TikTok, Instagram, Facebook còn có mục tự khai báo nội dung AI; vị trí mục đổi theo bản cập nhật của từng nền tảng, bạn kiểm tra và bật trong phần chỉnh sửa bài sau khi đăng nếu cần.</div>
+    <div class="note lam"><b>Đăng video lên Facebook, Reels?</b> Bản hiện tại của công cụ đăng Facebook bằng chữ kèm một ảnh. Video lên Facebook thì tự đăng trên Meta Business Suite với caption Agent đã viết, hoặc thử agent con <code>/browser</code> có sẵn của Antigravity (cần bật remote debugging trên Chrome theo tài liệu antigravity.google/docs).</div>
   </section>
 
   <!-- PHẦN 3 -->
@@ -167,11 +191,11 @@ Kết quả: bảng tóm tắt bài đăng để tôi duyệt. Tôi tự bấm �
     ĐIỂM DUYỆT 2     bạn duyệt ảnh
  6. Video            dung-video             chấm: nguoi-cham-video
  7. Đăng             dang-bai               soát: nguoi-soat
-    ĐIỂM DUYỆT 3     bạn tự bấm Đăng</div>
+    ĐIỂM DUYỆT 3     bạn trả lời "Đồng ý đăng"</div>
     <div class="luoi">
       <div><b>Duyệt 1</b>Sau kịch bản.<i>Sửa chữ rẻ nhất. Kịch bản sai mà đi tiếp là làm lại cả ảnh lẫn video.</i></div>
       <div><b>Duyệt 2</b>Sau ảnh.<i>Tạo ảnh tốn lượt dùng ChatGPT; nhân vật lệch thì sửa trước khi dựng.</i></div>
-      <div><b>Duyệt 3</b>Trước khi đăng.<i>Bài đăng đi ra ngoài, người khác thấy. Bạn tự bấm.</i></div>
+      <div><b>Duyệt 3</b>Trước khi đăng.<i>Bài đăng đi ra ngoài, người khác thấy. Bạn đồng ý thì mới đăng.</i></div>
     </div>
     <p>Ở mỗi điểm duyệt, agent <code>dao-dien</code> gom kết quả của các người chấm thành một bảng ngắn để bạn quyết nhanh.</p>
     <div class="prompt"><span class="nhan-p">Đọc quy trình trước khi chạy</span><button>Chép</button><p>Tôi gửi bạn: skill .agents/skills/quy-trinh-video/SKILL.md.
@@ -252,7 +276,7 @@ Kết quả: bảng skill, agent đã gom, kèm cột "cài global được" ho�
       <tr><td>Skill dùng chung (<code>hook-video-3-giay</code>, <code>kich-ban-video</code>, <code>dang-bai</code>...) và các agent (4 agent soát chấm, agent đạo diễn)</td><td>Global</td><td>Skill không ghi cứng thương hiệu, mỗi lần chạy đọc file thương hiệu của dự án đang mở</td></tr>
       <tr><td>File thương hiệu <code>.agents/rules/thuong-hieu.md</code></td><td>Project</td><td>Mỗi thương hiệu một file; để global thì video tiệm bánh dính màu quán cà phê</td></tr>
       <tr><td>Skill riêng thương hiệu (ghi cứng tên, màu, giá, sản phẩm của một dự án)</td><td>Project</td><td>Chỉ đúng cho một thương hiệu, để global sẽ lẫn sang dự án khác</td></tr>
-      <tr><td>VideoMotion <code>cong-cu/VideoMotion</code>, cấu hình MCP <code>.agents/mcp_config.json</code></td><td>Project, chép sang dự án mới</td><td>Skill <code>dung-video</code> tìm VideoMotion trong <code>cong-cu/</code> của dự án; MCP tạo ảnh cài cho dự án ở buổi 3</td></tr>
+      <tr><td>VideoMotion <code>cong-cu/VideoMotion</code>, Agent Browser <code>cong-cu/agent-browser-own-profile</code>, cấu hình MCP <code>.agents/mcp_config.json</code></td><td>Project, chép sang dự án mới</td><td>Skill <code>dung-video</code>, <code>dang-bai</code> tìm công cụ trong <code>cong-cu/</code> của dự án; MCP tạo ảnh cài cho dự án ở buổi 3</td></tr>
     </table></div>
     <div class="note vang"><b>Muốn Agent giúp chép?</b> Được, nhưng chỉ ở dạng đưa lệnh. Nói: "Viết cho tôi lệnh chép các thư mục skill trong bo-skill-cua-toi/skills vào ~/.gemini/config/skills và các file agent vào ~/.gemini/config/agents, không ghi đè file trùng tên. Chỉ đưa lệnh, giải thích từng dòng, chưa chạy." Đọc kỹ, bạn trả lời rõ "Tôi đồng ý chạy lệnh này" thì Agent mới chạy. Không chắc thì tự chép bằng File Explorer, Finder.</div>
     <div class="note lam"><b>Dự án cũ:</b> skill nào đã cài global thì chuyển bản trong <code>.agents/skills</code> của dự án cũ vào <code>_backup/</code> (không xóa), để mỗi skill chỉ có một bản, tránh trùng tên ở hai nơi. Sửa skill thì sửa trong <code>bo-skill-cua-toi</code>, gói zip ngày mới, rồi chép bản mới vào thư mục global để mọi dự án dùng cùng một bản.</div>
@@ -260,7 +284,7 @@ Kết quả: bảng skill, agent đã gom, kèm cột "cài global được" ho�
     <h3>5.4. Mở dự án mới cho sản phẩm khác</h3>
     <ol>
       <li>Tải lại khung dự án <a href="tai-ve/du-an-mau.zip">du-an-mau.zip</a>, giải nén ra một thư mục mới, đặt tên theo sản phẩm, ví dụ <code>du-an-TEN-SAN-PHAM</code>. Khung đã có sẵn <code>AGENTS.md</code> và các thư mục <code>du-lieu</code>, <code>kich-ban</code>, <code>anh</code>, <code>video</code>.</li>
-      <li>Từ dự án cũ, chép sang dự án mới: thư mục <code>cong-cu</code> (có VideoMotion) và file <code>.agents/mcp_config.json</code>. Không chép file thương hiệu cũ.</li>
+      <li>Từ dự án cũ, chép sang dự án mới: thư mục <code>cong-cu</code> (có VideoMotion, agent-browser-own-profile) và file <code>.agents/mcp_config.json</code>. Không chép file thương hiệu cũ. Phiên đăng nhập nằm ngoài dự án nên dự án mới dùng lại được, không phải đăng nhập lại.</li>
       <li>Trong Antigravity mở thư mục dự án mới, mở một cuộc trò chuyện mới, gõ <code>/</code>: thấy <code>file-thuong-hieu</code>, <code>quy-trinh-video</code>... dù <code>.agents/skills</code> của dự án mới còn trống là skill global đã chạy.</li>
       <li>Chạy <code>/file-thuong-hieu</code> để tạo file thương hiệu mới cho sản phẩm này, rồi đưa file sản phẩm vào <code>du-lieu/</code>.</li>
     </ol>
@@ -279,7 +303,7 @@ Kết quả: trả lời trong khung chat, không tạo hay sửa file nào.</p>
   <section class="card" id="p6">
     <span class="phut">21:35 đến 21:40</span>
     <h2><span class="so">6</span>Đặt lịch chạy (giới thiệu)</h2>
-    <p class="dung">Hẹn giờ cho Agent tự làm phần chuẩn bị, bạn chỉ vào duyệt. Phần đăng vẫn do bạn bấm.</p>
+    <p class="dung">Hẹn giờ cho Agent tự làm phần chuẩn bị, bạn chỉ vào duyệt. Phần đăng vẫn chờ bạn đồng ý.</p>
     <div class="bang-cuon"><table>
       <tr><th>Cách</th><th>Dùng khi</th><th>Lưu ý</th></tr>
       <tr><td>Lệnh <code>/schedule</code> trong khung chat</td><td>Hẹn một lần hoặc lặp lại trong cuộc trò chuyện đang mở</td><td>Lịch thuộc về cuộc trò chuyện đã tạo ra nó</td></tr>
@@ -319,12 +343,13 @@ Kết quả: trả lời trong khung chat, không tạo hay sửa file nào.</p>
       <tr><td>2</td><td><code>kich-ban-video</code>; tự tạo: <code>tieu-de-video</code>, <code>mo-ta-hinh-canh</code></td><td><code>nguoi-cham-kich-ban</code></td></tr>
       <tr><td>3</td><td><code>hinh-anh-nhan-vat</code></td><td><code>nguoi-soat-anh</code></td></tr>
       <tr><td>4</td><td><code>dung-video</code></td><td><code>nguoi-cham-video</code></td></tr>
-      <tr><td>5</td><td><code>dang-bai</code>, <code>quy-trinh-video</code></td><td><code>dao-dien</code></td></tr>
+      <tr><td>5</td><td><code>dang-bai</code>, <code>quy-trinh-video</code>; công cụ: <code>agent-browser-own-profile</code></td><td><code>dao-dien</code></td></tr>
     </table></div>
     <h3>Checklist cuối khóa</h3>
     <ul class="check">
       <li>Đã cài <code>dang-bai</code>, <code>quy-trinh-video</code>, <code>dao-dien</code>; gõ <code>/</code> thấy skill.</li>
-      <li>Có ít nhất 1 video đăng thật trên tài khoản thử, có nhãn AI, chính bạn bấm Đăng.</li>
+      <li>Đã cài agent-browser-own-profile, <code>setup</code> in SẴN SÀNG, đã đăng nhập TikTok và ít nhất một kênh nữa.</li>
+      <li>Có ít nhất 1 video đăng thật trên tài khoản thử, có nhãn AI, đăng sau khi bạn trả lời "Đồng ý đăng".</li>
       <li>Chạy được <code>/quy-trinh-video</code> bằng một câu lệnh, có dừng ở điểm duyệt.</li>
       <li>Sản phẩm thứ 2 đã qua điểm duyệt 1.</li>
       <li>Có file <code>bo-skill-cua-toi_NGAY.zip</code> cất trên Google Drive hoặc USB, không có mật khẩu hay file đăng nhập.</li>
@@ -334,16 +359,81 @@ Kết quả: trả lời trong khung chat, không tạo hay sửa file nào.</p>
     <ol>
       <li>Chạy tiếp quy trình cho sản phẩm thứ 2 tới khi đăng xong; gửi link vào nhóm lớp.</li>
       <li>Mỗi tuần sửa skill một chỗ theo điều bạn rút ra, gói một file zip mới mang ngày hôm đó, rồi chép bản mới vào thư mục global.</li>
-      <li>Đăng ổn định trên tài khoản thử vài tuần rồi mới chuyển sang tài khoản chính, vẫn từng bài một, vẫn tự bấm Đăng.</li>
+      <li>Đăng ổn định trên tài khoản thử vài tuần rồi mới chuyển sang tài khoản chính, vẫn từng bài một, vẫn duyệt từng bài trước khi đăng.</li>
+      <li>Làm phần 9: nối Notion để theo dõi mọi video ở một chỗ.</li>
     </ol>
     <div class="note xanh"><b>Bạn mang về:</b> một quy trình chạy bằng một câu lệnh, một video đã đăng thật, và bộ 7 skill của khóa, 3 skill bạn tự tạo, 4 agent soát chấm và 1 agent đạo diễn của riêng bạn: một file zip có ngày để cất, một bản cài global dùng cho mọi dự án.</div>
+  </section>
+
+  <!-- PHẦN 9 -->
+  <section class="card" id="p9">
+    <span class="phut">Sau buổi học, khoảng 30 phút</span>
+    <h2><span class="so">9</span>Mở rộng: Notion làm bộ nhớ và bảng điều khiển</h2>
+    <p class="dung">Mỗi cuộc trò chuyện mới, Agent quên hết chuyện hôm trước. Nối Agent với Notion thì Agent có một cuốn sổ chung: ghi lại quyết định, tiến độ từng video, link bài đã đăng. Bạn mở một trang Notion là thấy cả dây chuyền đang tới đâu, như bảng tiến độ treo ở xưởng.</p>
+    <div class="luoi">
+      <div><b>Bộ nhớ</b>Agent đọc Notion trước khi làm, ghi lại điều đáng nhớ sau khi làm.<i>Đổi cuộc trò chuyện, đổi máy, đổi Agent vẫn nhớ.</i></div>
+      <div><b>Bảng điều khiển</b>Một trang liệt kê mọi video: đang ở bước nào, chờ ai duyệt, đã đăng ở đâu.<i>Nhìn một trang thay vì lục từng thư mục.</i></div>
+      <div><b>Tự cập nhật</b>Mỗi bước của <code>/quy-trinh-video</code> xong, Agent sửa dòng của video đó.<i>Bạn chỉ đọc và duyệt.</i></div>
+    </div>
+
+    <h3>9.1. Tải Notion và tạo tài khoản</h3>
+    <ol>
+      <li>Tải Notion bản máy tính tại <a class="link" href="https://www.notion.com/desktop">notion.com/desktop</a>, cài như phần mềm thường.</li>
+      <li>Đăng ký bằng email (gói miễn phí là đủ cho khóa này), tạo một workspace cho việc làm video.</li>
+    </ol>
+
+    <h3>9.2. Nối Notion MCP vào Antigravity</h3>
+    <p>Giống buổi 3 cài MCP tạo ảnh, giờ cắm thêm "phích" Notion.</p>
+    <ol>
+      <li>Trong Antigravity bấm <b>Customizations</b> ở thanh bên, chọn <b>Installed</b>, kéo tới mục <b>MCP Servers</b>, bấm <b>Add MCP Server (+)</b>.</li>
+      <li>Gõ tìm <b>Notion</b>, bấm <b>Add</b>.</li>
+      <li>Trình duyệt mở trang Notion hỏi quyền: chọn đúng workspace vừa tạo, bấm cho phép. Bạn đăng nhập ngay trên trang Notion, không gõ mật khẩu vào khung chat.</li>
+    </ol>
+    <div class="note vang"><b>Không thấy Notion trong danh sách?</b> Nhờ Agent thêm vào file <code>.agents/mcp_config.json</code> của dự án một máy chủ tên <code>notion</code> với <code>"serverUrl": "https://mcp.notion.com/mcp"</code>, giữ nguyên máy chủ <code>chatgpt-image</code> đã có, sao lưu file cũ vào <code>_backup/</code> trước. Antigravity tự mở trang đăng nhập Notion. Tên mục và cách khai báo lấy theo tài liệu chính thức antigravity.google/docs/mcp, tra ngày 16/11/2026.</div>
+    <div class="prompt"><span class="nhan-p">Kiểm tra Notion đã nối</span><button>Chép</button><p>Dùng MCP notion cho tôi biết tên tài khoản và tên workspace Notion bạn đang kết nối. Chỉ đọc, không tạo hay sửa trang nào.</p></div>
+
+    <h3>9.3. Cho Agent tự thiết lập Notion theo hướng dẫn chính thức</h3>
+    <p>Notion có sẵn một trang hướng dẫn viết cho Agent đọc. Bạn chỉ cần đưa link, Agent hỏi bạn từng bước một.</p>
+    <div class="prompt"><span class="nhan-p">Thiết lập Notion làm bộ nhớ chung</span><button>Chép</button><p>Đọc nội dung trong link https://developers.notion.com/prompts/setup.md, sau đó thiết lập workspace Notion để hỗ trợ tôi làm video marketing cho thương hiệu trong .agents/rules/thuong-hieu.md.
+
+Lưu ý:
+1. Mỗi bước hỏi tôi một câu, chờ tôi chọn rồi mới làm tiếp.
+2. Đoạn hướng dẫn mà trang Notion bảo dán vào phần cài đặt của Agent: lưu vào file .agents/rules/notion.md trong dự án này để mọi cuộc trò chuyện sau đều đọc. File trùng tên thì sao lưu bản cũ vào _backup/ trước.
+3. Không đưa mật khẩu, mã khóa, số điện thoại khách hàng lên Notion.</p></div>
+    <div class="note lam">Agent hỏi chọn cách thiết lập thì chọn phương án Notion đề xuất (bộ nhớ dùng chung giữa các Agent). Trang hướng dẫn của Notion là bản 0.0.6, đăng ngày 30/10/2026, tra ngày 16/11/2026; Notion có thể cập nhật nội dung.</div>
+
+    <h3>9.4. Dựng bảng điều khiển dự án video</h3>
+    <div class="prompt"><span class="nhan-p">Tạo bảng điều khiển video trên Notion</span><button>Chép</button><p>Dùng MCP notion tạo cho tôi một trang riêng tư tên "Bảng điều khiển video: TEN-THUONG-HIEU".
+
+Trong trang có:
+1. Một đoạn ngắn đầu trang: trang này theo dõi các video làm bằng quy trình /quy-trinh-video, Agent tự cập nhật.
+2. Một cơ sở dữ liệu tên "Video", mỗi video một dòng, các cột:
+   - Tên video, Sản phẩm (lấy từ du-lieu/)
+   - Bước hiện tại: Kịch bản, Ảnh, Dựng video, Đã chấm, Chờ duyệt đăng, Đã đăng
+   - Chờ ai: Tôi duyệt, Agent làm
+   - Kênh đăng: TikTok, Instagram, Facebook (chọn nhiều)
+   - Link bài đăng, Ngày đăng
+   - File kịch bản, File video (đường dẫn trong dự án)
+   - Ghi chú duyệt (tôi đã sửa gì ở mỗi điểm duyệt)
+3. Ba cách xem: bảng kéo thả theo Bước hiện tại; danh sách "Chờ tôi duyệt"; lịch theo Ngày đăng.
+4. Thêm sẵn các video đã có trong thư mục video/ và kich-ban/ của dự án này.
+
+Sau đó thêm vào cuối file .agents/rules/notion.md quy tắc: mỗi khi một bước của /quy-trinh-video hoặc /dang-bai xong, cập nhật dòng của video đó trong cơ sở dữ liệu "Video" (bước hiện tại, chờ ai, link bài đăng). Không ghi mật khẩu, mã khóa lên Notion.
+
+Kết quả: link trang Notion vừa tạo và bảng các video đã thêm. Hỏi tôi trước khi tạo, chưa tạo gì khi tôi chưa đồng ý.</p></div>
+    <ul class="check">
+      <li>Mở trang trên Notion thấy cơ sở dữ liệu "Video" với các video của bạn.</li>
+      <li>Chạy thử <code>/dang-bai</code> cho một video: đăng xong, dòng của video đó tự đổi sang "Đã đăng", có link bài.</li>
+    </ul>
+    <div class="note xanh"><b>Muốn mỗi sáng có báo cáo?</b> Dùng <b>Automations</b> (phần 6) hẹn 9 giờ sáng: "Đọc bảng điều khiển video trên Notion, ghi vào đầu trang một dòng tóm tắt hôm nay: video nào chờ tôi duyệt, video nào đăng hôm qua, link bài." Giảng viên đang dùng đúng cách này để Antigravity tự cập nhật trang theo dõi công việc mỗi sáng.</div>
+    <div class="note do"><b>An toàn:</b> để trang Notion ở chế độ riêng tư, chỉ chia sẻ khi cần. Agent đọc được mọi trang bạn cho phép lúc kết nối, nên chỉ chọn workspace dùng cho việc làm video.</div>
   </section>
 
 </main>
 
 <footer><div class="wrap">
   <img src="assets/logo-cole-trang.png" alt="Cole">
-  <span>Bootcamp AI Agent for Video Marketing · Giảng viên Lưu Tuấn Anh · Tài liệu tra cứu ngày 09/11/2026</span>
+  <span>Bootcamp AI Agent for Video Marketing · Giảng viên Lưu Tuấn Anh · Tài liệu tra cứu ngày 09/11/2026 và 16/11/2026</span>
 </div></footer>
 <script src="assets/app.js"></script>
 </body>
