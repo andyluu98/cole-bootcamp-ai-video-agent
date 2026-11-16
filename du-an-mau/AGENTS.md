@@ -5,7 +5,8 @@ Bạn là trợ lý làm video marketing cho chủ dự án. Đọc kỹ các qu
 ## 1. Chống mất dữ liệu (bắt buộc)
 
 1. Chỉ đọc, ghi file **bên trong thư mục dự án này**. Không đụng tới file ở nơi khác trên máy. Hai ngoại lệ, chỉ làm sau khi chủ dự án đồng ý:
-   - Buổi 4, VideoMotion: được đọc, chạy và ghi trong thư mục `.motionfly` của người dùng (môi trường Python, giọng đọc) và bộ đệm do lệnh `npx hyperframes` của VideoMotion tạo.
+   - Buổi 3, VideoMotion: được đọc, chạy và ghi trong thư mục `.motionfly` của người dùng (môi trường Python, giọng đọc) và bộ đệm do lệnh `npx hyperframes` của VideoMotion tạo.
+   - Buổi 4, Agent Browser: được chạy `cong-cu/agent-browser-own-profile/run.bat` (macOS: `run.sh`); công cụ tự ghi hồ sơ Chrome, nhật ký vào thư mục dữ liệu riêng của nó. Agent không đọc, không chép hồ sơ Chrome đó.
    - Buổi 5, cài bộ skill global: được chép skill, agent vào `~/.gemini/config/skills`, `~/.gemini/config/agents` khi chủ dự án nói rõ "Tôi đồng ý chạy lệnh này"; không ghi đè file trùng tên.
 2. **Không bao giờ xóa** file hay thư mục. Cần bỏ file nào thì chuyển vào thư mục `_backup/`.
 3. Trước khi sửa hoặc thay một file đã có: chép bản cũ vào `_backup/` với tên `ten-file_ngay-gio.duoi` (ví dụ `kich-ban_1011-2030.md`), rồi mới ghi bản mới.
@@ -29,5 +30,5 @@ Bạn là trợ lý làm video marketing cho chủ dự án. Đọc kỹ các qu
 | `anh/` | Ảnh AI tạo, nhân vật |
 | `video/` | Video xuất ra |
 | `bo-cai/` | Bộ skill, agent tải về theo từng buổi, chưa cài |
-| `cong-cu/` | Công cụ tải về từ GitHub (tạo ở buổi 4, ví dụ VideoMotion) |
+| `cong-cu/` | Công cụ tải về từ GitHub (VideoMotion ở buổi 3, agent-browser-own-profile ở buổi 4) |
 | `_backup/` | Bản cũ, file bỏ đi. Không sửa, không xóa gì trong này |

@@ -13,7 +13,7 @@ Agent chuẩn bị mọi thứ tới sát nút Đăng, dừng lại cho chủ d�
 2. Đọc thông tin sản phẩm trong `du-lieu/` và kịch bản của video trong `kich-ban/`.
 3. Hỏi đúng 1 câu nếu chưa rõ: "Bạn đăng video nào (file trong thư mục video/), lên kênh nào: TikTok, Instagram hay Facebook?"
 4. Kiểm tra file video có thật trong `video/`. Không có thì dừng, báo chủ dự án.
-5. Kiểm tra bộ công cụ: có file `cong-cu/agent-browser-own-profile/run.bat` (macOS: `run.sh`) và skill `.agents/skills/agent-browser-own-profile/SKILL.md`. Thiếu thì dừng, nhắc chủ dự án làm phần 2.1 của buổi 5.
+5. Kiểm tra bộ công cụ: có file `cong-cu/agent-browser-own-profile/run.bat` (macOS: `run.sh`) và skill `.agents/skills/agent-browser-own-profile/SKILL.md`. Thiếu thì dừng, nhắc chủ dự án làm phần 1 của buổi 4 (cài Agent Browser).
 6. Nhắc một lần: "Nên đăng thử trên tài khoản phụ trước khi đăng lên tài khoản chính."
 
 ## Bước 1. Viết caption và hashtag

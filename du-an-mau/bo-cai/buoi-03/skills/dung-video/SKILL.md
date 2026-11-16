@@ -9,7 +9,7 @@ Skill này là cầu nối: nó gom kịch bản, ảnh, thương hiệu của d
 
 ## 0. Kiểm tra trước khi làm
 
-1. Tìm thư mục VideoMotion: `cong-cu/VideoMotion/`, bên trong phải có `skills/videomotion/SKILL.md` và `tools/setup/doctor.py`. Không thấy thì dừng, báo người dùng làm phần "Cài VideoMotion" của buổi 4.
+1. Tìm thư mục VideoMotion: `cong-cu/VideoMotion/`, bên trong phải có `skills/videomotion/SKILL.md` và `tools/setup/doctor.py`. Không thấy thì dừng, báo người dùng làm phần "Cài VideoMotion" của buổi 3.
 2. Gọi thư mục đó là **VV** (dùng đường dẫn tuyệt đối). Các file hướng dẫn của VideoMotion viết `$VV` hay `${CLAUDE_PLUGIN_ROOT}` thì hiểu là thư mục này.
 3. Python của VideoMotion nằm ở:
    - Windows: `%USERPROFILE%\.motionfly\venv\Scripts\python.exe`
@@ -22,10 +22,11 @@ Skill này là cầu nối: nó gom kịch bản, ảnh, thương hiệu của d
 
 1. `.agents/rules/thuong-hieu.md`: tên thương hiệu, màu chính, màu phụ, màu nhấn (mã màu), phông chữ, giọng văn, quy tắc video (thời lượng, phụ đề, vị trí logo, nhãn AI).
 2. Kịch bản trong `kich-ban/`: file `kich-ban-<ten-san-pham>.md` (buổi 2). Có nhiều file thì hỏi đúng 1 câu: "Dựng video từ kịch bản nào?". Lấy ra: tổng thời lượng, từng cảnh (giây, hình ảnh, chuyển động máy quay, lời thoại, chữ trên màn hình), CTA, nhạc nền gợi ý.
-3. Ảnh trong `anh/` (buổi 3): đọc bảng `anh/danh-sach-anh.md`, chỉ lấy ảnh có trạng thái "đã duyệt". Ảnh cảnh nằm ở `anh/canh/canh-NN-dau.png` và `anh/canh/canh-NN-cuoi.png` (NN là số cảnh hai chữ số, ví dụ `canh-01-dau.png`); cảnh nào có cả ảnh đầu và ảnh cuối thì dùng ảnh đầu khi vào cảnh, chuyển sang ảnh cuối trước khi hết cảnh. Không có bảng hoặc tên không rõ cảnh nào thì liệt kê ảnh và hỏi người dùng ghép, một câu một lần.
-4. Logo: tìm file có chữ `logo` trong `du-lieu/`. Không có thì hỏi người dùng có file logo không; không có thì ghi tên thương hiệu bằng chữ ở vị trí logo.
-5. Nhạc: người dùng có file nhạc (trong `du-lieu/`) thì hỏi đúng 1 câu "Nhạc này bạn có quyền dùng cho quảng cáo không?". Chưa có file thì dùng nhạc tổng hợp bằng code của VideoMotion.
-6. Thiếu kịch bản hoặc thiếu ảnh thì dừng, báo người dùng thiếu gì. Không tự viết kịch bản mới, không tự tạo ảnh.
+3. Clip cảnh động (buổi 4): cảnh nào có file `anh/flow/canh-NN.mp4` (clip Google Flow đã duyệt) thì dùng clip đó làm hình chính của cảnh, cắt cho vừa thời lượng cảnh, tắt tiếng gốc của clip; cảnh không có clip thì dùng ảnh như mục 4.
+4. Ảnh trong `anh/` (buổi 3): đọc bảng `anh/danh-sach-anh.md`, chỉ lấy ảnh có trạng thái "đã duyệt". Ảnh cảnh nằm ở `anh/canh/canh-NN-dau.png` và `anh/canh/canh-NN-cuoi.png` (NN là số cảnh hai chữ số, ví dụ `canh-01-dau.png`); cảnh nào có cả ảnh đầu và ảnh cuối thì dùng ảnh đầu khi vào cảnh, chuyển sang ảnh cuối trước khi hết cảnh. Không có bảng hoặc tên không rõ cảnh nào thì liệt kê ảnh và hỏi người dùng ghép, một câu một lần.
+5. Logo: tìm file có chữ `logo` trong `du-lieu/`. Không có thì hỏi người dùng có file logo không; không có thì ghi tên thương hiệu bằng chữ ở vị trí logo.
+6. Nhạc: người dùng có file nhạc (trong `du-lieu/`) thì hỏi đúng 1 câu "Nhạc này bạn có quyền dùng cho quảng cáo không?". Chưa có file thì dùng nhạc tổng hợp bằng code của VideoMotion.
+7. Thiếu kịch bản hoặc thiếu ảnh thì dừng, báo người dùng thiếu gì. Không tự viết kịch bản mới, không tự tạo ảnh.
 
 ## 2. Trình bày kế hoạch, chờ duyệt
 
@@ -67,13 +68,14 @@ Những điểm phải theo kịch bản và thương hiệu của dự án:
 2. Chép file đó ra `video/<slug>-<ddmmyyyy>.mp4`. Đã có file trùng tên thì **chuyển file cũ vào `_backup/`** với tên `<slug>-<ddmmyyyy>_<gio-phut>.mp4` rồi mới chép bản mới. Không xóa file nào.
 3. Dựng lại trong cùng thư mục `video/<slug>/`: trước khi render lại, chép các file trong `renders/` sang `_backup/` như trên.
 
-## 5. Mở cho người dùng xem và chỉnh
+## 5. Cho người dùng xem và sửa bằng lời
 
-1. Báo người dùng lệnh mở HyperFrames Studio (trình chỉnh timeline trong trình duyệt): chạy `npx -y hyperframes@0.8.145 preview` trong thư mục `video/<slug>/`. Studio mở trên trình duyệt, người dùng xem và chỉnh từng cảnh.
+1. Báo người dùng đường dẫn file MP4 để mở bằng trình phát video trên máy, xem hết một lượt.
 2. Người dùng sửa bằng lời (ví dụ "nhạc nhỏ lại", "phụ đề to hơn", "cảnh 2 dài thêm") thì sửa đúng chỗ đó theo các skill vm-* của VideoMotion rồi xuất lại theo mục 4.
    - Nhạc to nhỏ: chạy lại bước trộn của `vm-nhac` với `--music-db` khác.
    - Màu, phụ đề: sửa `theme.css`.
    - Lời đọc: sửa `script.json` rồi sinh lại giọng theo `vm-giong`.
+   - Thay giọng bằng file giọng có sẵn (ví dụ giọng làm trên AI Studio ở buổi 5): dùng file đó thay `voice.wav`, căn lại mốc thời gian theo `vm-giong`, giữ bản giọng cũ trong `_backup/`.
 
 ## 6. Báo cáo cuối
 

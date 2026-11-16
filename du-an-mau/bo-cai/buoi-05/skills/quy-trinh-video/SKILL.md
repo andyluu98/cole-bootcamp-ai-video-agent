@@ -16,15 +16,15 @@ Làm video cho sản phẩm trong du-lieu/TEN-FILE-SAN-PHAM.md, đăng lên TIKT
 
 ## Trước khi chạy
 
-1. Kiểm tra đã cài đủ các skill và agent sau, ở trong dự án (`.agents/skills`, `.agents/agents`) hoặc global (`~/.gemini/config/skills`, `~/.gemini/config/agents`); chỉ đọc để kiểm tra, không ghi gì ra ngoài dự án. Kiểm tra thêm MCP `chatgpt-image` đã nối và có `cong-cu/VideoMotion` trong dự án. Thiếu cái nào thì dừng, báo tên cái đang thiếu và buổi học có nó:
+1. Kiểm tra đã cài đủ các skill và agent sau, ở trong dự án (`.agents/skills`, `.agents/agents`) hoặc global (`~/.gemini/config/skills`, `~/.gemini/config/agents`); chỉ đọc để kiểm tra, không ghi gì ra ngoài dự án. Kiểm tra thêm MCP `chatgpt-image` đã nối, có `cong-cu/VideoMotion` (buổi 3) và `cong-cu/agent-browser-own-profile` (buổi 4) trong dự án. Thiếu cái nào thì dừng, báo tên cái đang thiếu và buổi học có nó:
 
 | Buổi | Skill | Agent soát, chấm |
 |---|---|---|
 | 1 | `file-thuong-hieu`, `hook-video-3-giay` | `nguoi-soat` |
 | 2 | `kich-ban-video`, `mo-ta-hinh-canh` (tự tạo ở buổi 2) | `nguoi-cham-kich-ban` |
-| 3 | `hinh-anh-nhan-vat` | `nguoi-soat-anh` |
-| 4 | `dung-video` | `nguoi-cham-video` |
-| 5 | `dang-bai`, `quy-trinh-video` | `dao-dien` |
+| 3 | `hinh-anh-nhan-vat`, `dung-video` | `nguoi-soat-anh` |
+| 4 | `canh-flow`, `agent-browser-own-profile` | `nguoi-cham-video` |
+| 5 | `giong-ai-studio`, `dang-bai`, `quy-trinh-video` | `dao-dien` |
 
 2. Hỏi đúng 1 câu nếu câu lệnh chưa nói: "Video cho sản phẩm nào (file trong du-lieu/), đăng lên kênh nào?"
 3. Trình bày kế hoạch 7 bước bên dưới, chờ chủ dự án đồng ý rồi mới chạy.
@@ -42,8 +42,10 @@ Làm video cho sản phẩm trong du-lieu/TEN-FILE-SAN-PHAM.md, đăng lên TIKT
 | 4b | Mô tả hình | `mo-ta-hinh-canh` | `nguoi-soat` | `kich-ban/mo-ta-hinh-canh-<ten>.md` |
 | 5 | Ảnh, nhân vật | `hinh-anh-nhan-vat` (đọc file mô tả hình của bước 4b) | `nguoi-soat-anh` | ảnh trong `anh/` |
 | | **Điểm duyệt 2** | | `dao-dien` tổng hợp | chủ dự án duyệt ảnh |
+| 5b | Cảnh động (tùy chọn) | `canh-flow`, chỉ khi chủ dự án muốn, hỏi trước mỗi lần tạo | | clip trong `anh/flow/` |
 | 6 | Video | `dung-video` | `nguoi-cham-video` | video MP4 trong `video/` |
-| 7 | Đăng | `dang-bai` | `nguoi-soat` (soát caption) | trang đăng điền sẵn, dừng trước nút Đăng |
+| 6b | Giọng hay hơn (tùy chọn) | `giong-ai-studio`, chỉ khi chủ dự án muốn | `nguoi-cham-video` | video có giọng AI Studio |
+| 7 | Đăng | `dang-bai` | `nguoi-soat` (soát caption) | lệnh đăng dừng ở CẦN XÁC NHẬN |
 | | **Điểm duyệt 3** | | `dao-dien` tổng hợp | chủ dự án trả lời "Đồng ý đăng" cho đúng bài |
 
 ## Cách chạy từng bước
